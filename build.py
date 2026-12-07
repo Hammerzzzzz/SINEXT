@@ -8,8 +8,15 @@ TAGLINE = "The AI-powered marketing stack for agencies and SMBs"
 BASE_URL = "https://sinext.onrender.com"  # change when the custom domain is live
 OUT = Path(__file__).parent / "public"
 UPDATED = "7 December 2026"
+CONTACT_EMAIL = ""  # TODO (Nigel): add the contact email here; About and Privacy pick it up automatically.
 
 NAV = [("index.html", "Home"), ("guides/index.html", "Guides"), ("about.html", "About"), ("disclosure.html", "Disclosure")]
+
+
+def contact_html():
+    if CONTACT_EMAIL:
+        return f'Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.'
+    return "A contact email address is coming soon."
 
 
 def page(path, title, description, body, depth=0):
@@ -285,7 +292,12 @@ def build():
 <h1>About SINEXT</h1>
 <p>SINEXT is an independent guide to the AI and marketing tools that agencies and small businesses depend on: email and newsletter
 platforms, social media management, SEO, automation and AI content tools.</p>
-<p>It's run by Nigel. <!-- TODO (Nigel): add 2-3 sentences on your background with these tools, e.g. years in marketing/agency work and which tools you've used for clients. --></p>
+<p>SINEXT is run by Nigel Hammersley, an international digital and communications executive. Nigel was most recently
+Chief Digital Officer, Middle East at Edelman, leading digital strategy, innovation and integrated communications, and has spent
+recent years focused on how AI is reshaping business models, creative production and the way teams work.</p>
+<p>Nigel is a longstanding member of the International Academy of Digital Arts and Sciences, judging the Webby and Lovie Awards,
+and serves on the boards of Stardust Me and the New Zealand Business Council in the UAE. SINEXT puts that experience to a practical
+question: which tools genuinely earn their place in an agency or small-business stack.</p>
 
 <h2>Why it exists</h2>
 <p>Most software reviews are written to rank, not to help you choose. Agencies and small businesses have specific needs, such as client
@@ -301,7 +313,7 @@ every guide around the job you need done.</p>
 </ol>
 
 <h2>Get in touch</h2>
-<p>Contact details will be added here shortly. <!-- TODO (Nigel): add a contact email address. --></p>
+<p>""" + contact_html() + """</p>
 </article></div>""",
     )
 
@@ -347,8 +359,7 @@ Their privacy policies apply to that data.</p>
 <h2>Newsletter</h2>
 <p>When newsletter sign-up opens, we'll update this policy to explain which provider stores your email address, how it's used and how to unsubscribe.</p>
 <h2>Your rights</h2>
-<p>Under UK GDPR you can ask what personal data we hold about you and ask us to correct or delete it. Contact details will be added to the
-<a href="about.html">About page</a> shortly.</p>
+<p>Under UK GDPR you can ask what personal data we hold about you and ask us to correct or delete it. """ + contact_html() + """</p>
 </article></div>""",
     )
 
