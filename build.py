@@ -1,6 +1,7 @@
 """Generates the SINEXT static site into ./public. Run: python3 build.py"""
 from pathlib import Path
 import datetime
+import shutil
 
 SITE = "SINEXT"
 TAGLINE = "The AI-powered marketing stack for agencies and SMBs"
@@ -358,6 +359,8 @@ Their privacy policies apply to that data.</p>
         "Page not found.",
         """<div class="wrap narrow"><article><h1>Page not found</h1><p>That page doesn't exist. Try the <a href="/guides/">guides</a> or the <a href="/">home page</a>.</p></article></div>""",
     )
+    # Static assets (edit them in ./assets, not in ./public)
+    shutil.copytree(Path(__file__).parent / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
     urls = ["", "guides/", "about.html", "disclosure.html", "privacy.html"] + [f"guides/{g['slug']}" for g in GUIDES]
     (OUT / "sitemap.xml").write_text(
