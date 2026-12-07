@@ -1,5 +1,6 @@
 """Generates the SINEXT static site into ./public. Run: python3 build.py"""
 from pathlib import Path
+import re
 import datetime
 import shutil
 
@@ -8,9 +9,62 @@ TAGLINE = "The AI-powered marketing stack for agencies and SMBs"
 BASE_URL = "https://sinext.onrender.com"  # change when the custom domain is live
 OUT = Path(__file__).parent / "public"
 UPDATED = "7 December 2026"
+# Newsletter: paste the src URL from beehiiv's embed code (Settings > Subscribe forms), e.g. "https://embeds.beehiiv.com/xxxx".
+BEEHIIV_EMBED_SRC = ""
+
+# Tools mentioned in guides. "site" is the vendor's official page. Put a tracking link in "aff" ONLY once the programme
+# has approved you (Status "Approved" in the tracker); the link is then labelled and marked rel="sponsored nofollow".
+TOOLS = {
+    "beehiiv": {"name": "beehiiv", "site": "https://www.beehiiv.com/pricing", "aff": ""},
+    "kit": {"name": "Kit", "site": "https://kit.com/pricing", "aff": ""},
+    "mailerlite": {"name": "MailerLite", "site": "https://www.mailerlite.com/pricing", "aff": ""},
+    "getresponse": {"name": "GetResponse", "site": "https://www.getresponse.com/pricing", "aff": ""},
+    "aweber": {"name": "AWeber", "site": "https://www.aweber.com/pricing.htm", "aff": ""},
+    "systeme": {"name": "Systeme.io", "site": "https://systeme.io/pricing", "aff": ""},
+    "publer": {"name": "Publer", "site": "https://publer.com/plans", "aff": ""},
+    "socialpilot": {"name": "SocialPilot", "site": "https://www.socialpilot.co/plans", "aff": ""},
+    "socialbee": {"name": "SocialBee", "site": "https://socialbee.com/pricing/", "aff": ""},
+    "vistasocial": {"name": "Vista Social", "site": "https://vistasocial.com/pricing/", "aff": ""},
+    "metricool": {"name": "Metricool", "site": "https://metricool.com/pricing/", "aff": ""},
+    "make": {"name": "Make", "site": "https://www.make.com/en/pricing", "aff": ""},
+    "zapier": {"name": "Zapier", "site": "https://zapier.com/pricing", "aff": ""},
+    "pabbly": {"name": "Pabbly Connect", "site": "https://www.pabbly.com/connect/", "aff": ""},
+}
+
 CONTACT_EMAIL = ""  # TODO (Nigel): add the contact email here; About and Privacy pick it up automatically.
 
 NAV = [("index.html", "Home"), ("guides/index.html", "Guides"), ("about.html", "About"), ("disclosure.html", "Disclosure")]
+
+
+def tool_link(key, text=None):
+    t = TOOLS[key]
+    text = text or t["name"]
+    if t["aff"]:
+        return f'<a href="{t["aff"]}" rel="sponsored nofollow noopener" target="_blank">{text}</a><span class="aff-label"> (affiliate link)</span>'
+    return f'<a href="{t["site"]}" rel="noopener" target="_blank">{text}</a>'
+
+
+def link_tools(html):
+    """Replace [[key]] or [[key|link text]] with a link to the tool."""
+    return re.sub(r"\[\[(\w+)(?:\|([^\]]+))?\]\]", lambda m: tool_link(m.group(1), m.group(2)), html)
+
+
+def tools_box(keys):
+    links = "".join(f"<li>{tool_link(k)}</li>" for k in keys)
+    return f'<div class="tools-box"><h2>Check current plans and prices</h2><p>Prices and limits change often. Go to each vendor\'s own page before you buy.</p><ul>{links}</ul></div>'
+
+
+def newsletter_html(heading_tag="h2"):
+    if BEEHIIV_EMBED_SRC:
+        form = (f'<iframe src="{BEEHIIV_EMBED_SRC}" class="beehiiv-embed" title="Subscribe to the SINEXT newsletter" '
+                'height="150" frameborder="0" scrolling="no" loading="lazy"></iframe>')
+        lead = "One email a week: the tools worth your time, the ones that aren't, and the workflows that save agencies hours."
+        title = "The SINEXT newsletter."
+    else:
+        form = ""
+        lead = "One email a week: the tools worth your time, the ones that aren't, and the workflows that save agencies hours."
+        title = "The SINEXT newsletter.<br>Coming soon."
+    return f'<div class="panel" id="newsletter"><{heading_tag}>{title}</{heading_tag}><p>{lead}</p>{form}</div>'
 
 
 def contact_html():
@@ -65,13 +119,188 @@ def page(path, title, description, body, depth=0):
     target.write_text(html, encoding="utf-8")
 
 
+NEWSLETTER_PRIVACY_SOON = """<p>When newsletter sign-up opens, we'll update this policy to explain which provider stores your email address, how it's used and how to unsubscribe.</p>"""
+NEWSLETTER_PRIVACY_LIVE = """<p>If you subscribe to the SINEXT newsletter, your email address is stored by our newsletter provider, beehiiv, and used only to send
+you the newsletter. The sign-up form is loaded from beehiiv's servers. Every email has an unsubscribe link, and you can unsubscribe at any time.
+beehiiv's own privacy policy applies to the data it processes for us.</p>"""
+
 GUIDE_NOTICE = """<div class="notice"><strong>How this guide was made:</strong> compiled from each vendor's published
 features and terms. Hands-on test notes are being added tool by tool, and the page shows the date of each update.
 Some links may become affiliate links; that never changes what we recommend. <a href="../disclosure.html">Read our disclosure</a>.</div>"""
 
 GUIDES = [
     {
+        "slug": "beehiiv-review-for-agencies.html",
+        "tools": ["beehiiv", "kit", "mailerlite"],
+        "tag": "Email & newsletters",
+        "title": "beehiiv for agencies and SMBs: when a newsletter-first platform is the right call",
+        "summary": "beehiiv is built for publishing and growing a newsletter, not for running a shop's email. Here's who it suits, what each plan unlocks, and when to look elsewhere.",
+        "body": """
+<p>beehiiv started life as a newsletter platform, and it still thinks like one. Every issue can live on a hosted website as well as in the
+inbox, and the plans are built around growing and earning from an audience. That makes it a strong fit for some agencies and small
+businesses, and the wrong tool for others.</p>
+
+<h2>The short answer</h2>
+<table>
+<thead><tr><th>If your job is…</th><th>beehiiv fit</th></tr></thead>
+<tbody>
+<tr><td>Publishing a regular newsletter that builds authority or brings in revenue</td><td>Strong</td></tr>
+<tr><td>Running newsletters for several clients from one login</td><td>Good on higher plans (more publications and seats)</td></tr>
+<tr><td>Abandoned-basket emails and product recommendations for an online shop</td><td>Weak: a commerce-focused email tool will suit you better</td></tr>
+<tr><td>Complex lead nurturing tied to a CRM</td><td>Check the automation and integration features carefully on a trial</td></tr>
+</tbody>
+</table>
+
+<h2>What the plans unlock</h2>
+<p>beehiiv's pricing page lists four plans: Free, Lite, Pro and Enterprise. As of December 2026, the page describes them like this:</p>
+<ul>
+<li><strong>Free:</strong> up to 2,500 subscribers, one publication, one team seat and unlimited sends. A reasonable way to test the editor and website.</li>
+<li><strong>Lite:</strong> up to 100,000 subscribers, three publications and two seats, plus paid subscriptions, ad monetisation, automations and A/B testing.</li>
+<li><strong>Pro:</strong> up to 250,000 subscribers, ten publications and ten seats, and removes beehiiv branding. It adds webhooks, dynamic content and advanced analytics.</li>
+<li><strong>Enterprise:</strong> custom limits, single sign-on and dedicated sending IPs.</li>
+</ul>
+<p>Prices change, so check the current figures on [[beehiiv|beehiiv's own pricing page]] rather than relying on any review.</p>
+
+<h2>The agency view</h2>
+<p>For an agency, the important numbers are publications and seats. Each client newsletter is usually its own publication, and each person who
+writes or approves needs a seat. The Free plan's single publication and seat rules it out for client work. Removing beehiiv branding, which
+most clients will expect, is listed on Pro and Enterprise only, so price your service on that basis.</p>
+<p>If the client owns the newsletter, consider setting the account up in the client's name and adding your team as seats. It keeps ownership
+clear if the relationship ends.</p>
+
+<h2>Think twice if…</h2>
+<ul>
+<li>Email is mainly a sales channel for an online shop. Commerce-first tools handle product feeds and basket triggers better.</li>
+<li>You need deep CRM-style segmentation across many lists. Test your real segments on a trial before committing.</li>
+<li>You only send occasional announcements. A simpler, cheaper sender may be enough.</li>
+</ul>
+
+<h2>Alternatives worth comparing</h2>
+<p>[[kit|Kit]] suits creators selling digital products alongside a newsletter. [[mailerlite|MailerLite]] is a simpler, budget-friendly
+all-rounder. See our <a href="best-newsletter-platforms-for-agencies.html">newsletter platform comparison</a> for how the five main options differ.</p>
+
+<h2>Questions to answer on a trial</h2>
+<ol class="steps">
+<li><strong>Import a real list</strong> and check how subscribers and tags come across.</li>
+<li><strong>Build your welcome sequence</strong> and see whether the automation tools cover it.</li>
+<li><strong>Publish one issue to the web</strong> and check the result on a phone.</li>
+<li><strong>Invite a colleague</strong> and see whether the seat and approval set-up matches how you work.</li>
+</ol>
+""",
+    },
+    {
+        "slug": "systeme-io-review-for-small-businesses.html",
+        "tools": ["systeme"],
+        "tag": "Funnels & email",
+        "title": "Systeme.io for small businesses: one tool for funnels, email and courses",
+        "summary": "Systeme.io bundles funnels, email, courses, webinars and a blog into one account. That's a big saving for some businesses and a trap for others.",
+        "body": """
+<p>Most small businesses end up paying for a page builder, an email tool, a course platform and a checkout separately. Systeme.io's pitch is
+that you don't have to: it puts sales funnels, email marketing, online courses, evergreen webinars, a blog and an affiliate programme of
+your own into one account.</p>
+
+<h2>The short answer</h2>
+<table>
+<thead><tr><th>If your job is…</th><th>Systeme.io fit</th></tr></thead>
+<tbody>
+<tr><td>Selling a course, coaching or a digital product with a simple funnel</td><td>Strong</td></tr>
+<tr><td>Replacing several small subscriptions with one</td><td>Strong</td></tr>
+<tr><td>A content-led newsletter is the main product</td><td>Moderate: a newsletter-first tool may suit you better</td></tr>
+<tr><td>A large e-commerce catalogue</td><td>Weak: use a dedicated shop platform</td></tr>
+</tbody>
+</table>
+
+<h2>What the plans unlock</h2>
+<p>Systeme.io's pricing page lists Free, Startup, Webinar and Unlimited plans, plus a "for teams" option arranged through a call. As of
+December 2026, the page shows these limits:</p>
+<table>
+<thead><tr><th>Plan</th><th>Contacts</th><th>Funnels</th><th>Courses</th></tr></thead>
+<tbody>
+<tr><td>Free</td><td>2,000</td><td>3</td><td>1</td></tr>
+<tr><td>Startup</td><td>5,000</td><td>10</td><td>5</td></tr>
+<tr><td>Webinar</td><td>10,000</td><td>50</td><td>20</td></tr>
+<tr><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+</tbody>
+</table>
+<p>Every plan lists unlimited email sends, and the page states 0% transaction fees, with payments through Stripe or PayPal. The Free plan
+includes one custom domain, one blog and one automation rule, and evergreen webinars appear on the Webinar plan. Check
+[[systeme|Systeme.io's pricing page]] for current prices and the full feature list.</p>
+
+<h2>The agency view</h2>
+<p>For agencies serving coaches, consultants and course creators, Systeme.io can be a fast way to ship a complete client funnel without
+stitching tools together. The trade-off is lock-in: pages, email, courses and payments all live in one place, so moving later means
+rebuilding everything. Agree with the client up front who owns the account.</p>
+
+<h2>Think twice if…</h2>
+<ul>
+<li>You need best-in-class email features such as advanced segmentation and detailed deliverability reporting. A specialist email tool goes deeper.</li>
+<li>You already have a website you like. Systeme.io is strongest when it hosts the funnel pages too.</li>
+<li>You sell physical products at volume. A dedicated shop platform is a better base.</li>
+</ul>
+
+<h2>Questions to answer on the free plan</h2>
+<ol class="steps">
+<li><strong>Build one complete funnel:</strong> an opt-in page, a thank-you page and a three-email follow-up.</li>
+<li><strong>Connect Stripe or PayPal</strong> and run a test purchase.</li>
+<li><strong>Upload one course module</strong> and view it as a student.</li>
+<li><strong>Decide what you would cancel</strong> if you moved over, and compare the total cost.</li>
+</ol>
+""",
+    },
+    {
+        "slug": "aweber-review-for-small-businesses.html",
+        "tools": ["aweber", "mailerlite", "getresponse", "beehiiv"],
+        "tag": "Email & newsletters",
+        "title": "AWeber for small businesses: who it still suits, and the plan that matters",
+        "summary": "One of the longest-running email platforms, with a plan where AWeber builds your set-up for you. Here's who it fits and what to check first.",
+        "body": """
+<p>AWeber has been sending email for small businesses for decades, and it shows in the basics: dependable autoresponders, plenty of templates
+and round-the-clock support. It doesn't try to be a newsletter network or a funnel builder. That's either its strength or its limit,
+depending on the job you need done.</p>
+
+<h2>The short answer</h2>
+<table>
+<thead><tr><th>If your job is…</th><th>AWeber fit</th></tr></thead>
+<tbody>
+<tr><td>Straightforward email for a local or service business</td><td>Strong</td></tr>
+<tr><td>Getting a list, welcome series and sign-up form built for you</td><td>Strong (Done For You plan)</td></tr>
+<tr><td>Running a newsletter as the product, with ads and paid subscriptions</td><td>Moderate: a newsletter-first platform suits you better</td></tr>
+<tr><td>Funnels, courses and checkout in one place</td><td>Weak: look at all-in-one tools</td></tr>
+</tbody>
+</table>
+
+<h2>What the plans unlock</h2>
+<p>AWeber's pricing page lists three paid plans, Lite, Plus and Done For You, and links to a separate free option. As of December 2026:</p>
+<ul>
+<li><strong>Lite:</strong> three email automations, three landing pages, three users, one list and one custom segment, with e-commerce at a 1.0% transaction fee.</li>
+<li><strong>Plus:</strong> unlimited automations, landing pages, users, lists and segments, with e-commerce at a 0.6% fee and priority 24/7 support.</li>
+<li><strong>Done For You:</strong> everything in Plus, and AWeber's team builds your email template, landing pages, sign-up form and welcome series over seven days, with a one-to-one set-up call and 30 days of edits. It's aimed at lists of up to 500 subscribers.</li>
+</ul>
+<p>The page also lists an AI writing assistant, an AI subject line assistant and AI landing page and form builders, without saying clearly
+which plans include them. Check [[aweber|AWeber's pricing page]] for current prices and AI feature availability.</p>
+
+<h2>The agency view</h2>
+<p>Lite's limit of one list and three automations is tight for any business with more than one offer. Plus is the realistic plan, and its
+unlimited users make it easy to give a client and your team access to the same account. The pricing page doesn't mention agency
+features such as managing several client accounts from one login, so ask AWeber before you plan a multi-client set-up.</p>
+<p>Done For You is aimed at business owners who'd otherwise hire someone, so for an agency it's a competitor more than a tool.</p>
+
+<h2>Think twice if…</h2>
+<ul>
+<li>You need sophisticated, multi-branch automations. Test your most complex sequence on a trial first.</li>
+<li>You want growth features such as referral programmes or recommendation networks. Newsletter-first platforms lead here.</li>
+<li>You sell a lot through email. Compare the transaction fee with a dedicated checkout.</li>
+</ul>
+
+<h2>Alternatives worth comparing</h2>
+<p>[[mailerlite|MailerLite]] for a simple, budget-friendly sender, [[getresponse|GetResponse]] if you also want webinars and funnels,
+and [[beehiiv|beehiiv]] if the newsletter itself is the product. Our <a href="best-newsletter-platforms-for-agencies.html">newsletter platform comparison</a>
+puts all five side by side.</p>
+""",
+    },
+    {
         "slug": "best-newsletter-platforms-for-agencies.html",
+        "tools": ["beehiiv", "kit", "mailerlite", "getresponse", "aweber"],
         "tag": "Email & newsletters",
         "title": "Newsletter platforms for agencies and SMBs: beehiiv vs Kit vs MailerLite vs GetResponse vs AWeber",
         "summary": "Five platforms, five different philosophies. Which one fits a client-facing agency, and which fits a business growing its own list.",
@@ -134,6 +363,7 @@ newsletter-growth features like referral programmes built in.</p>
     },
     {
         "slug": "social-media-schedulers-for-agencies.html",
+        "tools": ["publer", "socialpilot", "socialbee", "vistasocial", "metricool"],
         "tag": "Social media",
         "title": "Social media schedulers for agencies: how to choose between Publer, SocialPilot, SocialBee, Vista Social and Metricool",
         "summary": "Scheduling is the easy part. Client workspaces, approvals and reporting are what separate agency tools from solo tools.",
@@ -176,6 +406,7 @@ you should pick. Choose on the three agency tests, then treat AI features as a t
     },
     {
         "slug": "make-vs-zapier-vs-pabbly-connect.html",
+        "tools": ["make", "zapier", "pabbly"],
         "tag": "Automation",
         "title": "Make vs Zapier vs Pabbly Connect: picking an automation tool for a small agency",
         "summary": "One is the easiest, one is the most flexible, one competes hard on price. Here's how to match them to the workflows you actually run.",
@@ -251,10 +482,7 @@ def build():
 </section>
 </div>
 <div class="band"><div class="wrap">
-  <div class="panel">
-    <h2>The SINEXT newsletter.<br>Coming soon.</h2>
-    <p>One email a week: the tools worth your time, the ones that aren't, and the workflows that save agencies hours.</p>
-  </div>
+  {newsletter_html()}
 </div></div>
 """,
     )
@@ -281,7 +509,8 @@ def build():
 <h1>{g['title']}</h1>
 <p class="meta">Last updated {UPDATED}</p>
 {GUIDE_NOTICE}
-{g['body']}
+{link_tools(g['body'])}
+{tools_box(g['tools'])}
 </article></div>""",
             depth=1,
         )
@@ -361,7 +590,7 @@ Our hosting provider (Render) processes standard server logs, such as IP address
 <p>When you click an affiliate link, the vendor or affiliate network may set a cookie on their own site to record that you came from SINEXT.
 Their privacy policies apply to that data.</p>
 <h2>Newsletter</h2>
-<p>When newsletter sign-up opens, we'll update this policy to explain which provider stores your email address, how it's used and how to unsubscribe.</p>
+""" + (NEWSLETTER_PRIVACY_LIVE if BEEHIIV_EMBED_SRC else NEWSLETTER_PRIVACY_SOON) + """
 <h2>Your rights</h2>
 <p>Under UK GDPR you can ask what personal data we hold about you and ask us to correct or delete it. """ + contact_html() + """</p>
 </article></div>""",

@@ -147,3 +147,14 @@ th { font-weight: 600; white-space: nowrap; font-size: 13px; text-transform: upp
   article p, article li { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+
+/* Tool links box at the end of guides */
+.tools-box { background: var(--band); border-radius: 18px; padding: 24px 26px; margin: 48px 0 0; }
+.tools-box h2 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.02em; }
+.tools-box p { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+.tools-box ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tools-box li { font-size: 15px; }
+.tools-box li a { display: inline-block; background: var(--surface); border-radius: 980px; padding: 8px 16px; box-shadow: var(--shadow); }
+.tools-box li a::after { content: " \2197"; }
+.aff-label { font-size: 12px; color: var(--muted); }
+.beehiiv-embed { width: 100%; max-width: 480px; border: 0; margin: 20px auto 0; display: block; background: transparent; }
