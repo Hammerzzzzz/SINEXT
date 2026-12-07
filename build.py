@@ -39,12 +39,14 @@ def page(path, title, description, body, depth=0):
 <meta property="og:type" content="website">
 <link rel="icon" href="{root}assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="{root}assets/style.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="{root}index.html"><img src="{root}assets/logo.svg" alt="" width="28" height="28"><b>SIN<span>EXT</span></b></a>
+  <a class="logo" href="{root}index.html" aria-label="SINEXT home"><b>SI<span>NEXT</span></b></a>
   <nav class="nav" aria-label="Main">{nav}</nav>
 </div></header>
 <main>
@@ -222,7 +224,7 @@ def build():
     cards = "".join(
         f"""<div class="card"><span class="tag">{g['tag']}</span>
 <h3><a href="guides/{g['slug']}">{g['title']}</a></h3><p>{g['summary']}</p>
-<a class="more" href="guides/{g['slug']}">Read the guide &rarr;</a></div>"""
+<a class="more" href="guides/{g['slug']}">Read the guide</a></div>"""
         for g in GUIDES
     )
     page(
@@ -235,23 +237,25 @@ def build():
   <p class="eyebrow">Independent tool guides</p>
   <h1>{TAGLINE}.</h1>
   <p class="lede">Plain-English guides to the email, social media, SEO, automation and AI tools that agencies and small businesses actually run on. No hype, and clear about how we're paid.</p>
-  <a class="btn" href="guides/index.html">Browse the guides</a><a class="btn ghost" href="about.html">How we review</a>
-</section>
-<section>
-  <h2>What we cover</h2>
-  <div class="cats"><span>Email &amp; newsletters</span><span>Social media management</span><span>SEO</span><span>Automation</span><span>AI content</span><span>Sales outreach</span></div>
-</section>
-<section>
-  <h2>Latest guides</h2>
-  <div class="grid">{cards}</div>
-</section>
-<section>
-  <div class="panel">
-    <h2>The SINEXT newsletter is coming soon</h2>
-    <p>One email a week: the tools worth your time, the ones that aren't, and the workflows that save agencies hours. Sign-up opens shortly.</p>
-  </div>
+  <div class="actions"><a class="btn" href="guides/index.html">Browse the guides</a><a class="link-more" href="about.html">How we review</a></div>
 </section>
 </div>
+<div class="band"><div class="wrap">
+  <div class="section-head"><h2>Latest guides.</h2><p>Organised around the job you need done, not a ranking.</p></div>
+  <div class="grid">{cards}</div>
+</div></div>
+<div class="wrap">
+<section>
+  <div class="section-head"><h2>What we cover.</h2><p>The tools agencies and small businesses rely on every day.</p></div>
+  <div class="cats"><span>Email &amp; newsletters</span><span>Social media management</span><span>SEO</span><span>Automation</span><span>AI content</span><span>Sales outreach</span></div>
+</section>
+</div>
+<div class="band"><div class="wrap">
+  <div class="panel">
+    <h2>The SINEXT newsletter.<br>Coming soon.</h2>
+    <p>One email a week: the tools worth your time, the ones that aren't, and the workflows that save agencies hours.</p>
+  </div>
+</div></div>
 """,
     )
 
@@ -262,7 +266,7 @@ def build():
         "Comparisons and buying guides for AI and marketing tools for agencies and SMBs.",
         f"""<div class="wrap"><section class="hero"><p class="eyebrow">Guides</p><h1>Tool guides and comparisons</h1>
 <p class="lede">Each guide is organised around the job you need done, not a ranking. Pages show the date they were last updated.</p></section>
-<section><div class="grid">{cards.replace('href="guides/', 'href="')}</div></section></div>""",
+</div><div class="band"><div class="wrap"><div class="grid">{cards.replace('href="guides/', 'href="')}</div></div></div>""",
         depth=1,
     )
 
