@@ -224,7 +224,7 @@ December 2026, the page shows these limits:</p>
 </table>
 <p>Every plan lists unlimited email sends, and the page states 0% transaction fees, with payments through Stripe or PayPal. The Free plan
 includes one custom domain, one blog and one automation rule, and evergreen webinars appear on the Webinar plan. Check
-[[systeme|Systeme.io's pricing page]] for current prices and the full feature list.</p>
+[[systeme|Systeme.io's website]] for current prices and the full feature list.</p>
 
 <h2>The agency view</h2>
 <p>For agencies serving coaches, consultants and course creators, Systeme.io can be a fast way to ship a complete client funnel without
