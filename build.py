@@ -20,7 +20,7 @@ TOOLS = {
     "mailerlite": {"name": "MailerLite", "site": "https://www.mailerlite.com/pricing", "aff": ""},
     "getresponse": {"name": "GetResponse", "site": "https://www.getresponse.com/pricing", "aff": ""},
     "aweber": {"name": "AWeber", "site": "https://www.aweber.com/pricing.htm", "aff": ""},
-    "systeme": {"name": "Systeme.io", "site": "https://systeme.io/pricing", "aff": ""},
+    "systeme": {"name": "Systeme.io", "site": "https://systeme.io/pricing", "aff": "https://hammers-hammersley.systeme.io/proxy/request/620768c1f78b9e3d77a4d6ac040ed44939fe7"},
     "publer": {"name": "Publer", "site": "https://publer.com/plans", "aff": ""},
     "socialpilot": {"name": "SocialPilot", "site": "https://www.socialpilot.co/plans", "aff": ""},
     "socialbee": {"name": "SocialBee", "site": "https://socialbee.com/pricing/", "aff": ""},
