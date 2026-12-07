@@ -16,7 +16,7 @@ BEEHIIV_EMBED_SRC = BEEHIIV_FORM_ID  # kept so older checks still work
 # Tools mentioned in guides. "site" is the vendor's official page. Put a tracking link in "aff" ONLY once the programme
 # has approved you (Status "Approved" in the tracker); the link is then labelled and marked rel="sponsored nofollow".
 TOOLS = {
-    "beehiiv": {"name": "beehiiv", "site": "https://www.beehiiv.com/pricing", "aff": ""},
+    "beehiiv": {"name": "beehiiv", "site": "https://www.beehiiv.com/pricing", "aff": "https://www.beehiiv.com/?via=nigel-hammersley"},
     "kit": {"name": "Kit", "site": "https://kit.com/pricing", "aff": ""},
     "mailerlite": {"name": "MailerLite", "site": "https://www.mailerlite.com/pricing", "aff": ""},
     "getresponse": {"name": "GetResponse", "site": "https://www.getresponse.com/pricing", "aff": ""},
@@ -160,7 +160,7 @@ businesses, and the wrong tool for others.</p>
 <li><strong>Pro:</strong> up to 250,000 subscribers, ten publications and ten seats, and removes beehiiv branding. It adds webhooks, dynamic content and advanced analytics.</li>
 <li><strong>Enterprise:</strong> custom limits, single sign-on and dedicated sending IPs.</li>
 </ul>
-<p>Prices change, so check the current figures on [[beehiiv|beehiiv's own pricing page]] rather than relying on any review.</p>
+<p>Prices change, so check the current figures on [[beehiiv|beehiiv's own website]] rather than relying on any review.</p>
 
 <h2>The agency view</h2>
 <p>For an agency, the important numbers are publications and seats. Each client newsletter is usually its own publication, and each person who
