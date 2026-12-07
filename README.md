@@ -8,6 +8,6 @@ Static site for SINEXT: independent guides to AI and marketing tools for agencie
 
 ## Switching things on
 - **Affiliate links:** in `build.py`, find `TOOLS` and paste the tracking link into that tool's `"aff"` once the programme has approved you. Every mention in the guides then uses it, labelled "(affiliate link)" with `rel="sponsored nofollow"`.
-- **Newsletter:** paste the `src` URL from beehiiv's embed code into `BEEHIIV_EMBED_SRC`. The home page shows the form and the Privacy page switches to the beehiiv wording.
+- **Newsletter:** `BEEHIIV_FORM_ID` holds the beehiiv subscribe form id (from its embed code). The home page shows the form and the Privacy page switches to the beehiiv wording.
 - **Contact email:** set `CONTACT_EMAIL`.
 Then run `python3 build.py` and commit.

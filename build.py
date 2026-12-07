@@ -9,8 +9,9 @@ TAGLINE = "The AI-powered marketing stack for agencies and SMBs"
 BASE_URL = "https://sinext.onrender.com"  # change when the custom domain is live
 OUT = Path(__file__).parent / "public"
 UPDATED = "7 December 2026"
-# Newsletter: paste the src URL from beehiiv's embed code (Settings > Subscribe forms), e.g. "https://embeds.beehiiv.com/xxxx".
-BEEHIIV_EMBED_SRC = ""
+# Newsletter: the data-beehiiv-form id from beehiiv's subscribe form embed code (Grow > Subscribe forms).
+BEEHIIV_FORM_ID = "fc217d9d-3b64-4115-b9df-4ed6f5a5f067"
+BEEHIIV_EMBED_SRC = BEEHIIV_FORM_ID  # kept so older checks still work
 
 # Tools mentioned in guides. "site" is the vendor's official page. Put a tracking link in "aff" ONLY once the programme
 # has approved you (Status "Approved" in the tracker); the link is then labelled and marked rel="sponsored nofollow".
@@ -56,8 +57,8 @@ def tools_box(keys):
 
 def newsletter_html(heading_tag="h2"):
     if BEEHIIV_EMBED_SRC:
-        form = (f'<iframe src="{BEEHIIV_EMBED_SRC}" class="beehiiv-embed" title="Subscribe to the SINEXT newsletter" '
-                'height="150" frameborder="0" scrolling="no" loading="lazy"></iframe>')
+        form = (f'<div class="beehiiv-embed"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" '
+                f'data-beehiiv-form="{BEEHIIV_FORM_ID}"></script></div>')
         lead = "One email a week: the tools worth your time, the ones that aren't, and the workflows that save agencies hours."
         title = "The SINEXT newsletter."
     else:
@@ -584,7 +585,7 @@ from the vendor. This costs you nothing extra, and sometimes the vendor gives yo
 <h1>Privacy policy</h1>
 <p class="meta">Last updated {UPDATED}</p>
 <h2>What we collect</h2>
-<p>This site does not currently use analytics, advertising cookies or tracking pixels, and it does not ask you for personal information.
+<p>This site does not currently use analytics, advertising cookies or tracking pixels. The only personal information we ask for is your email address, if you choose to subscribe to the newsletter.
 Our hosting provider (Render) processes standard server logs, such as IP addresses and browser type, to deliver and secure the site.</p>
 <h2>Affiliate links</h2>
 <p>When you click an affiliate link, the vendor or affiliate network may set a cookie on their own site to record that you came from SINEXT.

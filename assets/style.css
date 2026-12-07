@@ -157,4 +157,4 @@ th { font-weight: 600; white-space: nowrap; font-size: 13px; text-transform: upp
 .tools-box li a { display: inline-block; background: var(--surface); border-radius: 980px; padding: 8px 16px; box-shadow: var(--shadow); }
 .tools-box li a::after { content: " \2197"; }
 .aff-label { font-size: 12px; color: var(--muted); }
-.beehiiv-embed { width: 100%; max-width: 480px; border: 0; margin: 20px auto 0; display: block; background: transparent; }
+.beehiiv-embed { max-width: 520px; margin: 24px auto 0; min-height: 60px; }
