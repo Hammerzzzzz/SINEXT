@@ -1,0 +1,112 @@
+{
+  "beehiiv": {
+    "name": "beehiiv",
+    "site": "https://www.beehiiv.com/pricing",
+    "aff": "https://www.beehiiv.com/?via=nigel-hammersley"
+  },
+  "kit": {
+    "name": "Kit",
+    "site": "https://kit.com/pricing",
+    "aff": ""
+  },
+  "mailerlite": {
+    "name": "MailerLite",
+    "site": "https://www.mailerlite.com/pricing",
+    "aff": ""
+  },
+  "getresponse": {
+    "name": "GetResponse",
+    "site": "https://www.getresponse.com/pricing",
+    "aff": ""
+  },
+  "aweber": {
+    "name": "AWeber",
+    "site": "https://www.aweber.com/pricing.htm",
+    "aff": ""
+  },
+  "systeme": {
+    "name": "Systeme.io",
+    "site": "https://systeme.io/pricing",
+    "aff": "https://hammers-hammersley.systeme.io/proxy/request/620768c1f78b9e3d77a4d6ac040ed44939fe7"
+  },
+  "publer": {
+    "name": "Publer",
+    "site": "https://publer.com/plans",
+    "aff": ""
+  },
+  "socialpilot": {
+    "name": "SocialPilot",
+    "site": "https://www.socialpilot.co/plans",
+    "aff": ""
+  },
+  "socialbee": {
+    "name": "SocialBee",
+    "site": "https://socialbee.com/pricing/",
+    "aff": ""
+  },
+  "vistasocial": {
+    "name": "Vista Social",
+    "site": "https://vistasocial.com/pricing/",
+    "aff": ""
+  },
+  "metricool": {
+    "name": "Metricool",
+    "site": "https://metricool.com/pricing/",
+    "aff": ""
+  },
+  "make": {
+    "name": "Make",
+    "site": "https://www.make.com/en/pricing",
+    "aff": ""
+  },
+  "zapier": {
+    "name": "Zapier",
+    "site": "https://zapier.com/pricing",
+    "aff": ""
+  },
+  "pabbly": {
+    "name": "Pabbly Connect",
+    "site": "https://www.pabbly.com/connect/",
+    "aff": ""
+  },
+  "writesonic": {
+    "name": "Writesonic",
+    "site": "https://writesonic.com/pricing",
+    "aff": ""
+  },
+  "peec": {
+    "name": "Peec AI",
+    "site": "https://peec.ai/pricing",
+    "aff": ""
+  },
+  "semrush": {
+    "name": "Semrush",
+    "site": "https://www.semrush.com/prices/",
+    "aff": ""
+  },
+  "murf": {
+    "name": "Murf AI",
+    "site": "https://murf.ai/pricing",
+    "aff": ""
+  },
+  "elevenlabs": {
+    "name": "ElevenLabs",
+    "site": "https://elevenlabs.io/pricing",
+    "aff": ""
+  },
+  "invideo": {
+    "name": "InVideo",
+    "site": "https://invideo.io/pricing",
+    "aff": ""
+  },
+  "gamma": {
+    "name": "Gamma",
+    "site": "https://gamma.app/pricing",
+    "aff": ""
+  },
+  "buffer": {
+    "name": "Buffer",
+    "site": "https://buffer.com/pricing",
+    "aff": ""
+  }
+}

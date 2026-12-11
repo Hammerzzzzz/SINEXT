@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make for agencies: how credits, scenarios and client work fit together | SINEXT</title>
+<meta name="description" content="Make is the most flexible of the mainstream automation tools, and since its move to credits the maths of running it for clients has changed. Here's how to plan for it.">
+<link rel="canonical" href="https://sinext.onrender.com/guides/make-for-agencies.html">
+<meta property="og:title" content="Make for agencies: how credits, scenarios and client work fit together | SINEXT">
+<meta property="og:description" content="Make is the most flexible of the mainstream automation tools, and since its move to credits the maths of running it for clients has changed. Here's how to plan for it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="SINEXT home"><b>SI<span>NEXT</span></b></a>
+  <nav class="nav" aria-label="Main"><a href="../index.html" class="home-link">Home</a><a href="../guides/index.html">Guides</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow"><article>
+<span class="tag">Automation</span>
+<h1>Make for agencies: how credits, scenarios and client work fit together</h1>
+<p class="meta">Last updated 11 December 2026</p>
+<div class="notice"><strong>How this guide was made:</strong> compiled from each vendor's published
+features and terms. Hands-on test notes are being added tool by tool, and the page shows the date of each update.
+Some links may become affiliate links; that never changes what we recommend. <a href="../disclosure.html">Read our disclosure</a>.</div>
+<p>Make (formerly Integromat) is the automation tool agencies tend to graduate to when simple "if this, then that" steps stop being enough.
+Its visual canvas shows a whole workflow at once, with routers, filters, iterators and error handlers, so you can build one scenario that
+handles every branch instead of five fragile automations. This guide covers what matters when you run Make for your own agency or on
+behalf of clients.</p>
+
+<h2>The short answer</h2>
+<table>
+<thead><tr><th>If your job is…</th><th>Make fit</th></tr></thead>
+<tbody>
+<tr><td>Multi-step workflows that branch, loop over rows or reshape data</td><td>Strong</td></tr>
+<tr><td>Building automations as a billable service for clients</td><td>Strong: scenarios can be shared, cloned and documented visually</td></tr>
+<tr><td>Two-step automations set up by non-technical staff</td><td>Moderate: Zapier's builder is easier to pick up</td></tr>
+<tr><td>Very high volumes on a tight budget</td><td>Check the credit maths below before committing</td></tr>
+</tbody>
+</table>
+
+<h2>How Make charges: credits</h2>
+<p>Make now bills in <strong>credits</strong>. According to its pricing page (checked December 2026), most actions in a scenario use one
+credit, while some AI features use more. The Free plan includes 1,000 credits a month. Paid plans are Core, Pro and Teams, with
+Enterprise on request, and each is sold at a choice of monthly credit levels. Unused credits expire at the end of the billing term, and
+on Core, Pro and Teams you can switch on automatic top-ups of extra credits so scenarios don't stop mid-month.</p>
+<p>Make shows prices through an interactive selector that changes with the credit level and billing period, so check the current figures on
+<a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Make's pricing page</a> for the volume you expect. Paying annually is cheaper than monthly.</p>
+
+<h2>Estimating credits before you build</h2>
+<ol class="steps">
+<li><strong>Count the modules</strong> in the scenario. Each module that runs typically uses a credit each time the scenario runs.</li>
+<li><strong>Multiply by runs.</strong> A five-module lead-routing scenario that runs for 400 leads a month uses roughly 2,000 credits.</li>
+<li><strong>Watch polling triggers.</strong> A trigger that checks for new data every few minutes can use credits even when nothing has changed. Use instant (webhook) triggers where the app offers them.</li>
+<li><strong>Add headroom</strong> of 20 to 30% for retries, tests and growth, then pick the credit level.</li>
+</ol>
+
+<h2>The agency view</h2>
+<ul>
+<li><strong>Whose account?</strong> If a client pays for the automation long term, set up Make in the client's name and add your team, so ownership is clear if the relationship ends. For internal agency workflows, one account is simpler.</li>
+<li><strong>Teams and roles.</strong> The Teams plan is aimed at groups who need to share scenarios and control who can edit them. If several people build for several clients, compare it against running separate client accounts.</li>
+<li><strong>Price the service, not the software.</strong> Credits are a running cost. Quote clients a set-up fee plus a monthly retainer that covers credits with margin, rather than passing on the bill line by line.</li>
+<li><strong>Document as you go.</strong> Make's canvas lets you add notes to modules. A short note on each branch saves hours when a client's app changes and something breaks.</li>
+</ul>
+
+<h2>Make, Zapier or Pabbly Connect?</h2>
+<p><a href="https://zapier.com/pricing" rel="noopener" target="_blank">Zapier</a> has the larger app library and the gentlest learning curve. <a href="https://www.pabbly.com/connect/" rel="noopener" target="_blank">Pabbly Connect</a> competes on price if your apps
+are supported. Make sits between them: more flexible than Zapier for complex logic, and with a wider integration list than Pabbly. Our
+<a href="make-vs-zapier-vs-pabbly-connect.html">three-way comparison</a> goes through how to choose.</p>
+
+<h2>Early-stage businesses</h2>
+<p>Make runs a Startup Program that, for eligible early-stage teams, offers up to six months of the Teams plan free and then 50% off for three
+more months. Check the eligibility criteria on Make's site before you plan around it.</p>
+
+<h2>Questions to answer on the free plan</h2>
+<ol class="steps">
+<li><strong>Rebuild your most complex workflow</strong> and note how many credits one run uses.</li>
+<li><strong>Break it on purpose</strong> (a missing field, a failed API call) and see how the error handling copes.</li>
+<li><strong>Check every app</strong> in your stack has a native Make module, or test the HTTP module for any that don't.</li>
+<li><strong>Hand it to a colleague</strong> and see if they can follow the scenario without you.</li>
+</ol>
+
+<div class="tools-box"><h2>Check current plans and prices</h2><p>Prices and limits change often. Go to each vendor's own page before you buy.</p><ul><li><a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Make</a></li><li><a href="https://zapier.com/pricing" rel="noopener" target="_blank">Zapier</a></li><li><a href="https://www.pabbly.com/connect/" rel="noopener" target="_blank">Pabbly Connect</a></li></ul></div>
+</article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div>&copy; 2026 SINEXT. Independent guides to AI and marketing tools.<br>
+  Some links may be affiliate links. <a href="../disclosure.html">How we make money</a>.</div>
+  <nav aria-label="Footer"><a href="../about.html">About</a><a href="../disclosure.html">Affiliate disclosure</a><a href="../privacy.html">Privacy</a></nav>
+</div></footer>
+</body>
+</html>
