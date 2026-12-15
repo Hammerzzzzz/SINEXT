@@ -25,8 +25,8 @@ Priority goes to tools whose affiliate programmes accept new sites (marked ★),
 
 - [x] Make for agencies: credits, scenarios and client work (2026-12-11) ★ Make in-app programme
 - [x] Writesonic for agencies: AI search visibility (2026-12-11) ★ Writesonic via FirstPromoter
-- [ ] AI voiceover tools for agency video: Murf AI vs ElevenLabs ★ PartnerStack
-- [ ] AI search visibility tools compared: Writesonic vs Peec AI vs Semrush ★ (Peec AI on Dub)
+- [x] AI voiceover tools for agency video: Murf AI vs ElevenLabs (2026-12-15) ★ PartnerStack
+- [x] AI search visibility tools compared: Writesonic vs Peec AI vs Semrush (2026-12-15) ★ (Peec AI on Dub)
 - [ ] InVideo for agencies: AI video for social media clients ★ impact.com
 - [ ] Gamma for agencies: AI pitch decks and client reports ★ PartnerStack
 - [ ] Five Make automations every small agency should run ★ Make
@@ -39,5 +39,7 @@ Priority goes to tools whose affiliate programmes accept new sites (marked ★),
 - [ ] beehiiv vs Kit for agency-run newsletters ★ beehiiv (approved)
 - [ ] ElevenLabs for agencies: voice cloning, dubbing and the rules on consent ★ PartnerStack
 - [ ] Descript for agencies: editing podcasts and video by editing text ★ PartnerStack
+- [ ] Frase for agencies: SEO briefs and AI search content ★ Frase via FirstPromoter (https://frase.io/partners/affiliates)
+- [ ] SE Ranking for small agencies: SEO and AI visibility on a budget ★ SE Ranking in-house (https://seranking.com/affiliate.html)
 
 When the queue runs low, add new items: tools in the niche (AI and marketing tools for agencies and SMBs) with a public affiliate programme that accepts new sites.
