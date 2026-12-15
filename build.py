@@ -15,22 +15,9 @@ BEEHIIV_EMBED_SRC = BEEHIIV_FORM_ID  # kept so older checks still work
 
 # Tools mentioned in guides. "site" is the vendor's official page. Put a tracking link in "aff" ONLY once the programme
 # has approved you (Status "Approved" in the tracker); the link is then labelled and marked rel="sponsored nofollow".
-TOOLS = {
-    "beehiiv": {"name": "beehiiv", "site": "https://www.beehiiv.com/pricing", "aff": "https://www.beehiiv.com/?via=nigel-hammersley"},
-    "kit": {"name": "Kit", "site": "https://kit.com/pricing", "aff": ""},
-    "mailerlite": {"name": "MailerLite", "site": "https://www.mailerlite.com/pricing", "aff": ""},
-    "getresponse": {"name": "GetResponse", "site": "https://www.getresponse.com/pricing", "aff": ""},
-    "aweber": {"name": "AWeber", "site": "https://www.aweber.com/pricing.htm", "aff": ""},
-    "systeme": {"name": "Systeme.io", "site": "https://systeme.io/pricing", "aff": "https://hammers-hammersley.systeme.io/proxy/request/620768c1f78b9e3d77a4d6ac040ed44939fe7"},
-    "publer": {"name": "Publer", "site": "https://publer.com/plans", "aff": ""},
-    "socialpilot": {"name": "SocialPilot", "site": "https://www.socialpilot.co/plans", "aff": ""},
-    "socialbee": {"name": "SocialBee", "site": "https://socialbee.com/pricing/", "aff": ""},
-    "vistasocial": {"name": "Vista Social", "site": "https://vistasocial.com/pricing/", "aff": ""},
-    "metricool": {"name": "Metricool", "site": "https://metricool.com/pricing/", "aff": ""},
-    "make": {"name": "Make", "site": "https://www.make.com/en/pricing", "aff": ""},
-    "zapier": {"name": "Zapier", "site": "https://zapier.com/pricing", "aff": ""},
-    "pabbly": {"name": "Pabbly Connect", "site": "https://www.pabbly.com/connect/", "aff": ""},
-}
+import json
+CONTENT = Path(__file__).parent / "content"
+TOOLS = json.loads((CONTENT / "tools.json").read_text(encoding="utf-8"))
 
 CONTACT_EMAIL = ""  # TODO (Nigel): add the contact email here; About and Privacy pick it up automatically.
 
@@ -129,326 +116,29 @@ GUIDE_NOTICE = """<div class="notice"><strong>How this guide was made:</strong> 
 features and terms. Hands-on test notes are being added tool by tool, and the page shows the date of each update.
 Some links may become affiliate links; that never changes what we recommend. <a href="../disclosure.html">Read our disclosure</a>.</div>"""
 
-GUIDES = [
-    {
-        "slug": "beehiiv-review-for-agencies.html",
-        "tools": ["beehiiv", "kit", "mailerlite"],
-        "tag": "Email & newsletters",
-        "title": "beehiiv for agencies and SMBs: when a newsletter-first platform is the right call",
-        "summary": "beehiiv is built for publishing and growing a newsletter, not for running a shop's email. Here's who it suits, what each plan unlocks, and when to look elsewhere.",
-        "body": """
-<p>beehiiv started life as a newsletter platform, and it still thinks like one. Every issue can live on a hosted website as well as in the
-inbox, and the plans are built around growing and earning from an audience. That makes it a strong fit for some agencies and small
-businesses, and the wrong tool for others.</p>
+def _fmt(d):
+    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
 
-<h2>The short answer</h2>
-<table>
-<thead><tr><th>If your job is…</th><th>beehiiv fit</th></tr></thead>
-<tbody>
-<tr><td>Publishing a regular newsletter that builds authority or brings in revenue</td><td>Strong</td></tr>
-<tr><td>Running newsletters for several clients from one login</td><td>Good on higher plans (more publications and seats)</td></tr>
-<tr><td>Abandoned-basket emails and product recommendations for an online shop</td><td>Weak: a commerce-focused email tool will suit you better</td></tr>
-<tr><td>Complex lead nurturing tied to a CRM</td><td>Check the automation and integration features carefully on a trial</td></tr>
-</tbody>
-</table>
 
-<h2>What the plans unlock</h2>
-<p>beehiiv's pricing page lists four plans: Free, Lite, Pro and Enterprise. As of December 2026, the page describes them like this:</p>
-<ul>
-<li><strong>Free:</strong> up to 2,500 subscribers, one publication, one team seat and unlimited sends. A reasonable way to test the editor and website.</li>
-<li><strong>Lite:</strong> up to 100,000 subscribers, three publications and two seats, plus paid subscriptions, ad monetisation, automations and A/B testing.</li>
-<li><strong>Pro:</strong> up to 250,000 subscribers, ten publications and ten seats, and removes beehiiv branding. It adds webhooks, dynamic content and advanced analytics.</li>
-<li><strong>Enterprise:</strong> custom limits, single sign-on and dedicated sending IPs.</li>
-</ul>
-<p>Prices change, so check the current figures on [[beehiiv|beehiiv's own website]] rather than relying on any review.</p>
+def load_guides():
+    """Each guide is one file in content/guides/: a metadata comment block, then the HTML body.
+    Add a guide by adding a file; newest published first on the site."""
+    guides = []
+    for f in sorted((CONTENT / "guides").glob("*.html")):
+        text = f.read_text(encoding="utf-8")
+        m = re.match(r"<!--\n(.*?)\n-->\n", text, re.S)
+        meta = dict(line.split(": ", 1) for line in m.group(1).splitlines() if ": " in line)
+        meta["tools"] = [t.strip() for t in meta.get("tools", "").split(",") if t.strip()]
+        unknown = [t for t in meta["tools"] if t not in TOOLS] + [k for k in re.findall(r"\[\[(\w+)", text) if k not in TOOLS]
+        if unknown:
+            raise SystemExit(f"{f.name}: tool keys missing from content/tools.json: {sorted(set(unknown))}")
+        meta["body"] = text[m.end():]
+        guides.append(meta)
+    guides.sort(key=lambda g: (g["published"], g["slug"]), reverse=True)
+    return guides
 
-<h2>The agency view</h2>
-<p>For an agency, the important numbers are publications and seats. Each client newsletter is usually its own publication, and each person who
-writes or approves needs a seat. The Free plan's single publication and seat rules it out for client work. Removing beehiiv branding, which
-most clients will expect, is listed on Pro and Enterprise only, so price your service on that basis.</p>
-<p>If the client owns the newsletter, consider setting the account up in the client's name and adding your team as seats. It keeps ownership
-clear if the relationship ends.</p>
 
-<h2>Think twice if…</h2>
-<ul>
-<li>Email is mainly a sales channel for an online shop. Commerce-first tools handle product feeds and basket triggers better.</li>
-<li>You need deep CRM-style segmentation across many lists. Test your real segments on a trial before committing.</li>
-<li>You only send occasional announcements. A simpler, cheaper sender may be enough.</li>
-</ul>
-
-<h2>Alternatives worth comparing</h2>
-<p>[[kit|Kit]] suits creators selling digital products alongside a newsletter. [[mailerlite|MailerLite]] is a simpler, budget-friendly
-all-rounder. See our <a href="best-newsletter-platforms-for-agencies.html">newsletter platform comparison</a> for how the five main options differ.</p>
-
-<h2>Questions to answer on a trial</h2>
-<ol class="steps">
-<li><strong>Import a real list</strong> and check how subscribers and tags come across.</li>
-<li><strong>Build your welcome sequence</strong> and see whether the automation tools cover it.</li>
-<li><strong>Publish one issue to the web</strong> and check the result on a phone.</li>
-<li><strong>Invite a colleague</strong> and see whether the seat and approval set-up matches how you work.</li>
-</ol>
-""",
-    },
-    {
-        "slug": "systeme-io-review-for-small-businesses.html",
-        "tools": ["systeme"],
-        "tag": "Funnels & email",
-        "title": "Systeme.io for small businesses: one tool for funnels, email and courses",
-        "summary": "Systeme.io bundles funnels, email, courses, webinars and a blog into one account. That's a big saving for some businesses and a trap for others.",
-        "body": """
-<p>Most small businesses end up paying for a page builder, an email tool, a course platform and a checkout separately. Systeme.io's pitch is
-that you don't have to: it puts sales funnels, email marketing, online courses, evergreen webinars, a blog and an affiliate programme of
-your own into one account.</p>
-
-<h2>The short answer</h2>
-<table>
-<thead><tr><th>If your job is…</th><th>Systeme.io fit</th></tr></thead>
-<tbody>
-<tr><td>Selling a course, coaching or a digital product with a simple funnel</td><td>Strong</td></tr>
-<tr><td>Replacing several small subscriptions with one</td><td>Strong</td></tr>
-<tr><td>A content-led newsletter is the main product</td><td>Moderate: a newsletter-first tool may suit you better</td></tr>
-<tr><td>A large e-commerce catalogue</td><td>Weak: use a dedicated shop platform</td></tr>
-</tbody>
-</table>
-
-<h2>What the plans unlock</h2>
-<p>Systeme.io's pricing page lists Free, Startup, Webinar and Unlimited plans, plus a "for teams" option arranged through a call. As of
-December 2026, the page shows these limits:</p>
-<table>
-<thead><tr><th>Plan</th><th>Contacts</th><th>Funnels</th><th>Courses</th></tr></thead>
-<tbody>
-<tr><td>Free</td><td>2,000</td><td>3</td><td>1</td></tr>
-<tr><td>Startup</td><td>5,000</td><td>10</td><td>5</td></tr>
-<tr><td>Webinar</td><td>10,000</td><td>50</td><td>20</td></tr>
-<tr><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
-</tbody>
-</table>
-<p>Every plan lists unlimited email sends, and the page states 0% transaction fees, with payments through Stripe or PayPal. The Free plan
-includes one custom domain, one blog and one automation rule, and evergreen webinars appear on the Webinar plan. Check
-[[systeme|Systeme.io's website]] for current prices and the full feature list.</p>
-
-<h2>The agency view</h2>
-<p>For agencies serving coaches, consultants and course creators, Systeme.io can be a fast way to ship a complete client funnel without
-stitching tools together. The trade-off is lock-in: pages, email, courses and payments all live in one place, so moving later means
-rebuilding everything. Agree with the client up front who owns the account.</p>
-
-<h2>Think twice if…</h2>
-<ul>
-<li>You need best-in-class email features such as advanced segmentation and detailed deliverability reporting. A specialist email tool goes deeper.</li>
-<li>You already have a website you like. Systeme.io is strongest when it hosts the funnel pages too.</li>
-<li>You sell physical products at volume. A dedicated shop platform is a better base.</li>
-</ul>
-
-<h2>Questions to answer on the free plan</h2>
-<ol class="steps">
-<li><strong>Build one complete funnel:</strong> an opt-in page, a thank-you page and a three-email follow-up.</li>
-<li><strong>Connect Stripe or PayPal</strong> and run a test purchase.</li>
-<li><strong>Upload one course module</strong> and view it as a student.</li>
-<li><strong>Decide what you would cancel</strong> if you moved over, and compare the total cost.</li>
-</ol>
-""",
-    },
-    {
-        "slug": "aweber-review-for-small-businesses.html",
-        "tools": ["aweber", "mailerlite", "getresponse", "beehiiv"],
-        "tag": "Email & newsletters",
-        "title": "AWeber for small businesses: who it still suits, and the plan that matters",
-        "summary": "One of the longest-running email platforms, with a plan where AWeber builds your set-up for you. Here's who it fits and what to check first.",
-        "body": """
-<p>AWeber has been sending email for small businesses for decades, and it shows in the basics: dependable autoresponders, plenty of templates
-and round-the-clock support. It doesn't try to be a newsletter network or a funnel builder. That's either its strength or its limit,
-depending on the job you need done.</p>
-
-<h2>The short answer</h2>
-<table>
-<thead><tr><th>If your job is…</th><th>AWeber fit</th></tr></thead>
-<tbody>
-<tr><td>Straightforward email for a local or service business</td><td>Strong</td></tr>
-<tr><td>Getting a list, welcome series and sign-up form built for you</td><td>Strong (Done For You plan)</td></tr>
-<tr><td>Running a newsletter as the product, with ads and paid subscriptions</td><td>Moderate: a newsletter-first platform suits you better</td></tr>
-<tr><td>Funnels, courses and checkout in one place</td><td>Weak: look at all-in-one tools</td></tr>
-</tbody>
-</table>
-
-<h2>What the plans unlock</h2>
-<p>AWeber's pricing page lists three paid plans, Lite, Plus and Done For You, and links to a separate free option. As of December 2026:</p>
-<ul>
-<li><strong>Lite:</strong> three email automations, three landing pages, three users, one list and one custom segment, with e-commerce at a 1.0% transaction fee.</li>
-<li><strong>Plus:</strong> unlimited automations, landing pages, users, lists and segments, with e-commerce at a 0.6% fee and priority 24/7 support.</li>
-<li><strong>Done For You:</strong> everything in Plus, and AWeber's team builds your email template, landing pages, sign-up form and welcome series over seven days, with a one-to-one set-up call and 30 days of edits. It's aimed at lists of up to 500 subscribers.</li>
-</ul>
-<p>The page also lists an AI writing assistant, an AI subject line assistant and AI landing page and form builders, without saying clearly
-which plans include them. Check [[aweber|AWeber's pricing page]] for current prices and AI feature availability.</p>
-
-<h2>The agency view</h2>
-<p>Lite's limit of one list and three automations is tight for any business with more than one offer. Plus is the realistic plan, and its
-unlimited users make it easy to give a client and your team access to the same account. The pricing page doesn't mention agency
-features such as managing several client accounts from one login, so ask AWeber before you plan a multi-client set-up.</p>
-<p>Done For You is aimed at business owners who'd otherwise hire someone, so for an agency it's a competitor more than a tool.</p>
-
-<h2>Think twice if…</h2>
-<ul>
-<li>You need sophisticated, multi-branch automations. Test your most complex sequence on a trial first.</li>
-<li>You want growth features such as referral programmes or recommendation networks. Newsletter-first platforms lead here.</li>
-<li>You sell a lot through email. Compare the transaction fee with a dedicated checkout.</li>
-</ul>
-
-<h2>Alternatives worth comparing</h2>
-<p>[[mailerlite|MailerLite]] for a simple, budget-friendly sender, [[getresponse|GetResponse]] if you also want webinars and funnels,
-and [[beehiiv|beehiiv]] if the newsletter itself is the product. Our <a href="best-newsletter-platforms-for-agencies.html">newsletter platform comparison</a>
-puts all five side by side.</p>
-""",
-    },
-    {
-        "slug": "best-newsletter-platforms-for-agencies.html",
-        "tools": ["beehiiv", "kit", "mailerlite", "getresponse", "aweber"],
-        "tag": "Email & newsletters",
-        "title": "Newsletter platforms for agencies and SMBs: beehiiv vs Kit vs MailerLite vs GetResponse vs AWeber",
-        "summary": "Five platforms, five different philosophies. Which one fits a client-facing agency, and which fits a business growing its own list.",
-        "body": """
-<p>Most "best email platform" lists rank tools as if every buyer wanted the same thing. Agencies and small businesses don't.
-A newsletter-led business needs growth and monetisation tools. A service business needs reliable automations and landing pages.
-An agency managing several clients needs clean account separation. This guide sorts the five most common choices by the job they do best.</p>
-
-<h2>The short answer</h2>
-<table>
-<thead><tr><th>If you mainly need…</th><th>Start with</th><th>Why</th></tr></thead>
-<tbody>
-<tr><td>A newsletter that is the product</td><td>beehiiv</td><td>Built around publishing, audience growth and monetisation</td></tr>
-<tr><td>Creator-style funnels and digital products</td><td>Kit</td><td>Visual automations, landing pages and product sales in one place</td></tr>
-<tr><td>Simple, affordable email for a small business</td><td>MailerLite</td><td>Clean editor and a low-friction learning curve</td></tr>
-<tr><td>Email plus webinars and funnels</td><td>GetResponse</td><td>Broadest all-in-one marketing suite of the five</td></tr>
-<tr><td>A long-established, straightforward sender</td><td>AWeber</td><td>Mature autoresponders, templates and support</td></tr>
-</tbody>
-</table>
-
-<h2>beehiiv</h2>
-<p>beehiiv was built for newsletters first. Posts live on a hosted website as well as in the inbox, and growth tools such as a built-in
-referral programme and recommendations from other newsletters are core features, not add-ons. It also offers ways to earn from a list,
-including an ad network and paid subscriptions.</p>
-<p><strong>Best for:</strong> businesses where the newsletter itself drives revenue or authority. <strong>Think twice if:</strong> you need complex
-e-commerce or CRM-style automations.</p>
-
-<h2>Kit (formerly ConvertKit)</h2>
-<p>Kit is aimed at creators and expert-led businesses. Its visual automation builder makes it easy to map a subscriber's journey,
-and it combines landing pages, forms and selling digital products in one account.</p>
-<p><strong>Best for:</strong> consultants, coaches and agencies selling courses, templates or productised services.
-<strong>Think twice if:</strong> you send highly designed, image-heavy campaigns.</p>
-
-<h2>MailerLite</h2>
-<p>MailerLite's strength is simplicity. The drag-and-drop editor, landing pages and automations are straightforward enough to hand to a
-client or a junior team member, which matters when you set up email for small businesses that will run it themselves.</p>
-<p><strong>Best for:</strong> small businesses and agencies setting up email for clients on tighter budgets.
-<strong>Think twice if:</strong> you need advanced segmentation or multi-step sales funnels.</p>
-
-<h2>GetResponse</h2>
-<p>GetResponse goes beyond email, adding webinars, conversion funnels and marketing automation. For an SMB that wants one tool instead of
-three, that breadth is the selling point.</p>
-<p><strong>Best for:</strong> businesses that run webinars or lead-generation funnels. <strong>Think twice if:</strong> you only need a newsletter;
-you'll pay for features you won't use.</p>
-
-<h2>AWeber</h2>
-<p>AWeber is one of the longest-running email platforms. Autoresponders, templates and list management are mature and dependable.</p>
-<p><strong>Best for:</strong> businesses that want a proven sender without a steep learning curve. <strong>Think twice if:</strong> you want
-newsletter-growth features like referral programmes built in.</p>
-
-<h2>How to choose in 10 minutes</h2>
-<ol class="steps">
-<li><strong>Name the job.</strong> Is the newsletter the product, a sales channel, or a client deliverable?</li>
-<li><strong>List your must-have integrations</strong> (CRM, checkout, website builder) and check each platform supports them.</li>
-<li><strong>Price your list size in 12 months, not today.</strong> Costs scale with subscribers, so compare at the size you expect to reach.</li>
-<li><strong>Run a free trial with a real automation</strong>, such as a welcome sequence, before migrating anything.</li>
-</ol>
-<p class="meta">Pricing and plans change often, so check each vendor's current pricing page before you commit.</p>
-""",
-    },
-    {
-        "slug": "social-media-schedulers-for-agencies.html",
-        "tools": ["publer", "socialpilot", "socialbee", "vistasocial", "metricool"],
-        "tag": "Social media",
-        "title": "Social media schedulers for agencies: how to choose between Publer, SocialPilot, SocialBee, Vista Social and Metricool",
-        "summary": "Scheduling is the easy part. Client workspaces, approvals and reporting are what separate agency tools from solo tools.",
-        "body": """
-<p>Every scheduler can queue a post. The differences that matter to agencies sit around the scheduling: separating clients,
-getting posts approved, and proving results at the end of the month. Use those three tests to narrow the field.</p>
-
-<h2>The three agency tests</h2>
-<ol class="steps">
-<li><strong>Client separation.</strong> Can each client have their own workspace, brand assets and connected profiles, without staff seeing everything?</li>
-<li><strong>Approvals.</strong> Can a client approve or comment on posts without needing a paid seat?</li>
-<li><strong>Reporting.</strong> Can you produce a branded report the client will actually read, without rebuilding it in slides?</li>
-</ol>
-
-<h2>How the five compare at a glance</h2>
-<table>
-<thead><tr><th>Tool</th><th>Stands out for</th><th>Good fit</th></tr></thead>
-<tbody>
-<tr><td>SocialPilot</td><td>Client management and white-label reports</td><td>Agencies with many small clients</td></tr>
-<tr><td>Vista Social</td><td>Scheduling, social inbox and reporting in one place</td><td>Agencies that also handle community management</td></tr>
-<tr><td>Metricool</td><td>Analytics depth, including ads reporting</td><td>Teams where reporting is the main deliverable</td></tr>
-<tr><td>SocialBee</td><td>Category-based queues that recycle evergreen content</td><td>Consultants and SMBs posting consistently with a small team</td></tr>
-<tr><td>Publer</td><td>Fast bulk scheduling across many networks</td><td>Lean teams and freelancers managing several brands</td></tr>
-</tbody>
-</table>
-
-<h2>Which questions to ask on a trial</h2>
-<ul class="checklist">
-<li>Connect two real client profiles and set up separate workspaces. How long did it take?</li>
-<li>Send a post for approval to someone outside your team. What did they need to do?</li>
-<li>Export last month's report. Would you send it to a client unedited?</li>
-<li>Check how pricing scales when you add the next five clients, not just your first one.</li>
-</ul>
-
-<h2>Where AI features fit</h2>
-<p>Most schedulers now include AI caption writing and repurposing. These save time on first drafts, but they rarely decide which tool
-you should pick. Choose on the three agency tests, then treat AI features as a tiebreaker.</p>
-<p class="meta">Features and plans change frequently. Check each vendor's current pricing page before committing.</p>
-""",
-    },
-    {
-        "slug": "make-vs-zapier-vs-pabbly-connect.html",
-        "tools": ["make", "zapier", "pabbly"],
-        "tag": "Automation",
-        "title": "Make vs Zapier vs Pabbly Connect: picking an automation tool for a small agency",
-        "summary": "One is the easiest, one is the most flexible, one competes hard on price. Here's how to match them to the workflows you actually run.",
-        "body": """
-<p>Automation is where small agencies win back hours: new leads into the CRM, onboarding emails for new clients, reports pulled together
-automatically. The three tools most teams compare are Zapier, Make and Pabbly Connect. They overlap a lot, so the right choice depends on
-how complex your workflows are and how much volume you run.</p>
-
-<h2>The short answer</h2>
-<table>
-<thead><tr><th>Tool</th><th>Choose it when</th><th>Watch out for</th></tr></thead>
-<tbody>
-<tr><td>Zapier</td><td>You want the biggest app library and the simplest setup</td><td>Costs can climb as task volume grows</td></tr>
-<tr><td>Make</td><td>Your workflows branch, loop or transform data</td><td>A steeper learning curve for non-technical staff</td></tr>
-<tr><td>Pabbly Connect</td><td>Budget matters most and your apps are supported</td><td>A smaller app library; confirm your integrations first</td></tr>
-</tbody>
-</table>
-
-<h2>Zapier</h2>
-<p>Zapier's strength is reach and ease of use. It connects to more apps than either alternative, and its step-by-step builder is easy for
-anyone on the team to follow. For simple two- or three-step automations, it is usually the quickest route to "working".</p>
-
-<h2>Make</h2>
-<p>Make uses a visual canvas where you can see the whole scenario: routers, filters, iterators and error handling. That makes it the most
-flexible of the three for multi-branch workflows, such as routing leads differently by source or processing every row of a spreadsheet.</p>
-
-<h2>Pabbly Connect</h2>
-<p>Pabbly Connect competes mainly on price. If your tools are on its integration list and your workflows are straightforward, it can be the
-cheapest way to run high volumes. Check the integration list before anything else.</p>
-
-<h2>A simple way to decide</h2>
-<ol class="steps">
-<li><strong>Write down your top five workflows</strong> and count the steps in each.</li>
-<li><strong>Estimate monthly volume</strong> (how many leads, orders or form fills each workflow handles).</li>
-<li><strong>Check every app in those workflows</strong> is supported natively by each tool.</li>
-<li><strong>Build your most complex workflow on a free plan</strong> in your top two choices. The one you finish first is usually the right one.</li>
-</ol>
-<p class="meta">Pricing models differ between these tools and change often, so compare against each vendor's current pricing page.</p>
-""",
-    },
-]
+GUIDES = load_guides()
 
 
 def build():
@@ -508,7 +198,7 @@ def build():
             f"""<div class="wrap narrow"><article>
 <span class="tag">{g['tag']}</span>
 <h1>{g['title']}</h1>
-<p class="meta">Last updated {UPDATED}</p>
+<p class="meta">Last updated {_fmt(g['updated'])}</p>
 {GUIDE_NOTICE}
 {link_tools(g['body'])}
 {tools_box(g['tools'])}
@@ -607,10 +297,11 @@ Their privacy policies apply to that data.</p>
     # Static assets (edit them in ./assets, not in ./public)
     shutil.copytree(Path(__file__).parent / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
+    lastmod = {f"guides/{g['slug']}": f"<lastmod>{g['updated']}</lastmod>" for g in GUIDES}
     urls = ["", "guides/", "about.html", "disclosure.html", "privacy.html"] + [f"guides/{g['slug']}" for g in GUIDES]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{BASE_URL}/{u}</loc></url>\n" for u in urls)
+        + "".join(f"  <url><loc>{BASE_URL}/{u}</loc>{lastmod.get(u, '')}</url>\n" for u in urls)
         + "</urlset>\n"
     )
 
