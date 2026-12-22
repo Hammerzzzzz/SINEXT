@@ -27,8 +27,8 @@ Priority goes to tools whose affiliate programmes accept new sites (marked ★),
 - [x] Writesonic for agencies: AI search visibility (2026-12-11) ★ Writesonic via FirstPromoter
 - [x] AI voiceover tools for agency video: Murf AI vs ElevenLabs (2026-12-15) ★ PartnerStack
 - [x] AI search visibility tools compared: Writesonic vs Peec AI vs Semrush (2026-12-15) ★ (Peec AI on Dub)
-- [ ] InVideo for agencies: AI video for social media clients ★ impact.com
-- [ ] Gamma for agencies: AI pitch decks and client reports ★ PartnerStack
+- [x] InVideo for agencies: AI video for social media clients (2026-12-22) ★ impact.com
+- [x] Gamma for agencies: AI pitch decks and client reports (2026-12-22) ★ PartnerStack
 - [ ] Five Make automations every small agency should run ★ Make
 - [ ] Buffer for small agencies and solo marketers ★ Dub
 - [ ] AI website builders for small businesses: Framer vs Durable ★ Dub
@@ -41,5 +41,7 @@ Priority goes to tools whose affiliate programmes accept new sites (marked ★),
 - [ ] Descript for agencies: editing podcasts and video by editing text ★ PartnerStack
 - [ ] Frase for agencies: SEO briefs and AI search content ★ Frase via FirstPromoter (https://frase.io/partners/affiliates)
 - [ ] SE Ranking for small agencies: SEO and AI visibility on a budget ★ SE Ranking in-house (https://seranking.com/affiliate.html)
+- [ ] ContentStudio for agencies: planning, approvals and publishing for client social ★ ContentStudio in-house (https://contentstudio.io/affiliate-program)
+- [ ] Publer for small agencies: scheduling without the enterprise price ★ Publer Ambassador Program (https://publer.com/ambassador)
 
 When the queue runs low, add new items: tools in the niche (AI and marketing tools for agencies and SMBs) with a public affiliate programme that accepts new sites.

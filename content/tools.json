@@ -108,5 +108,10 @@
     "name": "Buffer",
     "site": "https://buffer.com/pricing",
     "aff": ""
+  },
+  "descript": {
+    "name": "Descript",
+    "site": "https://www.descript.com/pricing",
+    "aff": ""
   }
 }
