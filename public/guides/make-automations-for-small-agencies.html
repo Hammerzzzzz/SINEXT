@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Make automations every small agency should run | SINEXT</title>
+<meta name="description" content="Lead routing, client onboarding, overdue invoices, review alerts and search reports: how to build each one in Make, roughly how many credits it uses, and where a person should stay in the loop.">
+<link rel="canonical" href="https://sinext.onrender.com/guides/make-automations-for-small-agencies.html">
+<meta property="og:title" content="Five Make automations every small agency should run | SINEXT">
+<meta property="og:description" content="Lead routing, client onboarding, overdue invoices, review alerts and search reports: how to build each one in Make, roughly how many credits it uses, and where a person should stay in the loop.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="../index.html" aria-label="SINEXT home"><b>SI<span>NEXT</span></b></a>
+  <nav class="nav" aria-label="Main"><a href="../index.html" class="home-link">Home</a><a href="../guides/index.html">Guides</a><a href="../about.html">About</a><a href="../disclosure.html">Disclosure</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow"><article>
+<span class="tag">Automation</span>
+<h1>Five Make automations every small agency should run</h1>
+<p class="meta">Last updated 29 December 2026</p>
+<div class="notice"><strong>How this guide was made:</strong> compiled from each vendor's published
+features and terms. Hands-on test notes are being added tool by tool, and the page shows the date of each update.
+Some links may become affiliate links; that never changes what we recommend. <a href="../disclosure.html">Read our disclosure</a>.</div>
+<p>Most small agencies don't need dozens of automations. They need a handful that remove the jobs people forget: replying to a new lead, setting
+up a client folder, chasing an invoice. These five can all be built in Make with apps that agencies commonly use. For each one we've set out
+the steps, an estimate of the credits it uses and the check a person should still make.</p>
+
+<h2>The short answer</h2>
+<table>
+<thead><tr><th>Automation</th><th>What it fixes</th><th>Rough credit use</th></tr></thead>
+<tbody>
+<tr><td>1. New lead to CRM and Slack</td><td>Enquiries that wait hours for a reply</td><td>About 4 per lead</td></tr>
+<tr><td>2. Client onboarding set-up</td><td>Missing folders and forgotten first steps</td><td>About 8 per client</td></tr>
+<tr><td>3. Overdue invoice reminders</td><td>Late payments nobody chases</td><td>1 per check, plus 1 per reminder</td></tr>
+<tr><td>4. New review alerts</td><td>Client reviews left unanswered</td><td>Depends on how often you check</td></tr>
+<tr><td>5. Search performance report</td><td>Copying the same figures every month</td><td>A few per report, more if you write row by row</td></tr>
+</tbody>
+</table>
+<p>If you only build one, start with the first. It's short, it's easy to test and a faster reply is something a prospect notices.</p>
+
+<h2>Before you build: plans and credits</h2>
+<p>As of December 2026, Make's Free plan includes 1,000 credits a month, two active scenarios and a minimum of 15 minutes between scheduled runs.
+Core, Pro and Teams remove the limit on active scenarios and allow runs as often as every minute. So you can try any two of these on the Free
+plan, but you'll need a paid plan to run all five. See <a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Make's pricing page</a> for current prices.</p>
+<p>The estimates here use the rules in Make's help centre:</p>
+<ul>
+<li>Most modules use one credit each time they process an item (Make calls it a bundle).</li>
+<li>A scheduled trigger uses a credit every time it checks, even if it finds nothing new.</li>
+<li>Routers, filters and error handlers don't use credits.</li>
+<li>AI modules that run through Make's own AI provider cost extra, based on the tokens used.</li>
+</ul>
+<p>They are estimates from published rules, not measurements. Our <a href="make-for-agencies.html">guide to Make for agencies</a> covers credits in more depth.</p>
+
+<h2>1. Send every new lead to your CRM and Slack</h2>
+<p><strong>The build:</strong> a form trigger, a module that creates the contact in your CRM, a Slack message to the team and a short acknowledgement
+email to the lead. Make publishes templates for sending LinkedIn and Facebook lead ads to Slack, plus a guide to sharing leads between salespeople
+using Typeform, Airtable, Gmail and HubSpot.</p>
+<p><strong>Credits:</strong> four modules, so about four per lead. At 200 leads a month that's roughly 800.</p>
+<p><strong>Keep a person on:</strong> the real reply. The automatic email should only confirm that the enquiry arrived and say when someone will be in touch.</p>
+
+<h2>2. Set up each new client the same way</h2>
+<p><strong>The build:</strong> someone completes an internal form when a client signs. Make creates a Google Drive folder, adds the subfolders, copies in
+your kick-off document, posts to Slack and emails the account manager a checklist. Make has a ready-made template that creates a Drive folder from
+each new Google Forms response, which is a good base to extend.</p>
+<p><strong>Credits:</strong> about eight per client with three subfolders, plus the trigger's scheduled checks if it doesn't run instantly.</p>
+<p><strong>Keep a person on:</strong> access. Decide by hand who can open the client's folder, because a sharing mistake is hard to take back.</p>
+
+<h2>3. Chase overdue invoices</h2>
+<p><strong>The build:</strong> on a weekly schedule, search your accounting tool for overdue invoices and send a polite email for each one. Make has a
+template that follows up overdue Xero invoices by Gmail. Don't confuse it with Make's written guide to Xero reminders, which is set up for bills
+<em>you</em> owe.</p>
+<p><strong>Credits:</strong> one for the search and one for each email. Five overdue invoices, checked weekly, comes to under 30 a month.</p>
+<p><strong>Keep a person on:</strong> exceptions. Add a filter that skips disputed invoices and clients on agreed payment plans, and send the first few
+runs to yourself instead of the client.</p>
+
+<h2>4. Get an alert when a client is reviewed</h2>
+<p><strong>The build:</strong> Make's Google Business Profile app has a "Watch Reviews" trigger for a chosen location. Connect it to Slack, and add a filter
+so that low ratings go to the account manager directly.</p>
+<p><strong>Credits:</strong> the schedule matters more than the number of reviews. Checking hourly uses about 720 credits a month for a single
+location, before any alerts. Checking every four hours brings that down to about 180.</p>
+<p><strong>Keep a person on:</strong> the reply. Make can post review replies too, but an automatic answer to an unhappy customer can make things worse.
+Draft it if you like, then have someone approve it.</p>
+
+<h2>5. Pull search performance into a monthly report</h2>
+<p><strong>The build:</strong> once a month, use the "Run a Report" module in Make's Google Search Console app, then send the results to a spreadsheet or an
+email. Your report deck can take its figures from there.</p>
+<p><strong>Credits:</strong> watch how you write the data. Adding rows one at a time uses a credit per row, so a 100-row report uses about 100. Combining the
+results with an aggregator first and sending one summary uses far fewer.</p>
+<p><strong>Keep a person on:</strong> the explanation. The automation can collect the numbers, but the client is paying for what they mean and what happens next.</p>
+
+<h2>The agency view</h2>
+<ul>
+<li><strong>Slow the schedule down.</strong> A trigger that checks every five minutes uses 8,640 credits a month before it does any work. Use instant triggers where an app offers them, and hourly or daily checks where it doesn't.</li>
+<li><strong>Plan for failure.</strong> By default, Make switches off a scheduled scenario after three failed runs in a row. One that starts with an instant trigger is switched off at the first error. Make sure someone receives Make's error emails.</li>
+<li><strong>Save failed runs.</strong> Turn on "Store incomplete executions" in the scenario settings, so a failed lead is kept for you to fix instead of being lost.</li>
+<li><strong>Think about client data.</strong> These scenarios handle names, emails and invoices. The "Keep data confidential" setting stops Make storing that data in its logs, but it also makes errors harder to trace. Check what your client contracts and privacy notice say.</li>
+</ul>
+
+<h2>Alternatives worth comparing</h2>
+<p><a href="https://zapier.com/pricing" rel="noopener" target="_blank">Zapier</a> may suit you better if the person building these isn't technical, and <a href="https://www.pabbly.com/connect/" rel="noopener" target="_blank">Pabbly Connect</a> is worth pricing up if it supports your
+apps. Our <a href="make-vs-zapier-vs-pabbly-connect.html">three-way comparison</a> explains how to choose. Check the automations already built into
+your CRM and accounting tool as well, because an invoice reminder you've already paid for is better than one you have to maintain.</p>
+
+<h2>Questions to answer on a trial</h2>
+<ol class="steps">
+<li><strong>Build the lead automation first</strong> and send ten test enquiries through it. Did all ten arrive in the CRM and in Slack?</li>
+<li><strong>Compare the credits used</strong> with the estimate above, then multiply by your real monthly volume.</li>
+<li><strong>Break it on purpose</strong> by leaving out a required field. Who finds out, and how quickly?</li>
+<li><strong>Ask a colleague to explain the scenario</strong> back to you. If they can't, add notes before you rely on it.</li>
+<li><strong>Estimate the time saved</strong> in a normal month. If it's only a few minutes, spend the effort on a different job.</li>
+</ol>
+
+<div class="tools-box"><h2>Check current plans and prices</h2><p>Prices and limits change often. Go to each vendor's own page before you buy.</p><ul><li><a href="https://www.make.com/en/pricing" rel="noopener" target="_blank">Make</a></li><li><a href="https://zapier.com/pricing" rel="noopener" target="_blank">Zapier</a></li><li><a href="https://www.pabbly.com/connect/" rel="noopener" target="_blank">Pabbly Connect</a></li></ul></div>
+</article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div>&copy; 2026 SINEXT. Independent guides to AI and marketing tools.<br>
+  Some links may be affiliate links. <a href="../disclosure.html">How we make money</a>.</div>
+  <nav aria-label="Footer"><a href="../about.html">About</a><a href="../disclosure.html">Affiliate disclosure</a><a href="../privacy.html">Privacy</a></nav>
+</div></footer>
+</body>
+</html>

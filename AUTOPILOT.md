@@ -29,8 +29,8 @@ Priority goes to tools whose affiliate programmes accept new sites (marked ★),
 - [x] AI search visibility tools compared: Writesonic vs Peec AI vs Semrush (2026-12-15) ★ (Peec AI on Dub)
 - [x] InVideo for agencies: AI video for social media clients (2026-12-22) ★ impact.com
 - [x] Gamma for agencies: AI pitch decks and client reports (2026-12-22) ★ PartnerStack
-- [ ] Five Make automations every small agency should run ★ Make
-- [ ] Buffer for small agencies and solo marketers ★ Dub
+- [x] Five Make automations every small agency should run (2026-12-29) ★ Make
+- [x] Buffer for small agencies and solo marketers (2026-12-29) ★ Dub
 - [ ] AI website builders for small businesses: Framer vs Durable ★ Dub
 - [ ] Kit for small businesses: when a creator email platform fits (supports Kit re-application)
 - [ ] MailerLite for small businesses: the budget all-rounder (supports MailerLite re-application)
@@ -43,5 +43,7 @@ Priority goes to tools whose affiliate programmes accept new sites (marked ★),
 - [ ] SE Ranking for small agencies: SEO and AI visibility on a budget ★ SE Ranking in-house (https://seranking.com/affiliate.html)
 - [ ] ContentStudio for agencies: planning, approvals and publishing for client social ★ ContentStudio in-house (https://contentstudio.io/affiliate-program)
 - [ ] Publer for small agencies: scheduling without the enterprise price ★ Publer Ambassador Program (https://publer.com/ambassador)
+- [ ] Metricool for agencies: scheduling and client reports in one place ★ Metricool in-house, automatic for every account holder (https://metricool.com/affiliate-program/)
+- [ ] Tidio for small businesses: live chat and AI customer service ★ Tidio via PartnerStack (https://www.tidio.com/partners/affiliate/)
 
 When the queue runs low, add new items: tools in the niche (AI and marketing tools for agencies and SMBs) with a public affiliate programme that accepts new sites.
